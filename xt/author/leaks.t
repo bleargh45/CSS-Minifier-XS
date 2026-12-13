@@ -24,7 +24,7 @@ my @libs = qw(
 # Make sure we're not leaking memory when we minify
 foreach my $url (@libs) {
   subtest $url => sub {
-    my $css = qx{$curl --silent $url};
+    my $css = qx{$curl --silent --location $url};
     ok $css, 'got some CSS to minify';
     no_leaks_ok { minify($css) } "no leaks when minifying; $url";
   };
